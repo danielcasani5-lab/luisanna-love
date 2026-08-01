@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Templo Galáctico De Luisanna 👑🌌</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #0d0518;
+      color: #ffffff;
+      cursor: crosshair;
+    }
+
+    /* GALAXIA MEGA-ANIMADA */
+    .mega-galaxy-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(255, 105, 180, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(147, 51, 234, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at bottom, #2a0845 0%, #0d0518 100%),
+        url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+      animation: moveNebula 40s linear infinite alternate;
+    }
+
+    @keyframes moveNebula {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 600px 1200px, -500px -800px, 400px -400px; }
+    }
+
+    /* MARCO LED NEÓN */
+    .neon-title-box {
+      border: 3px solid #ff66b2;
+      box-shadow: 0 0 20px #ff66b2, inset 0 0 20px #ff66b2;
+      border-radius: 30px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      background: rgba(13, 5, 24, 0.7);
+      animation: neonGlow 2s infinite alternate;
+    }
+
+    @keyframes neonGlow {
+      0% { box-shadow: 0 0 15px #ff66b2, inset 0 0 15px #ff66b2; }
+      100% { box-shadow: 0 0 35px #e879f9, inset 0 0 35px #e879f9; }
+    }
+
+    .main-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 0 10px #ff66b2, 0 0 20px #ff66b2, 0 0 40px #e879f9;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 20px 15px 100px 15px;
+    }
+
+    /* TARJETAS INTERACTIVAS */
+    .card-luxury {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 182, 193, 0.4);
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 20px;
+      color: #f472b6;
+      font-weight: 900;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px #f472b6;
+    }
+
+    /* PERSONAJES CLICKEABLES */
+    .char-row {
+      display: flex;
+      justify-content: space-around;
+      font-size: 60px;
+      margin: 15px 0;
+    }
+
+    .char-btn {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .char-btn:hover { transform: scale(1.3) rotate(10deg); }
+
+    /* BOTONES */
+    .btn-super {
+      background: linear-gradient(45deg, #ec4899, #8b5cf6, #3b82f6);
+      background-size: 200% 200%;
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(236, 72, 153, 0.7);
+      animation: gradientShift 3s ease infinite;
+      margin: 8px 0;
+      width: 100%;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* BARRAS Y CONTADORES */
+    .timer-display {
+      font-size: 22px;
+      font-weight: 900;
+      color: #e879f9;
+      text-shadow: 0 0 15px #e879f9;
+      margin: 10px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mini-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      border-radius: 18px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mini-box:hover {
+      background: rgba(236, 72, 153, 0.3);
+      transform: scale(1.03);
+    }
+
+    /* PARTÍCULAS Y TRAZO DEL CURSOR */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 18px;
+      z-index: 9999;
+      animation: fadeOut 1s forwards;
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.2) translateY(20px); }
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(5, 2, 15, 0.85);
+      backdrop-filter: blur(15px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #18092b;
+      border: 3px solid #ff66b2;
+      border-radius: 30px;
+      padding: 30px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(255, 102, 178, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GALAXIA DE FONDO -->
+  <div class="mega-galaxy-bg"></div>
+  <div id="rain-container"></div>
+
+  <div class="container">
+
+    <!-- MARCO LED DE BIENVENIDA -->
+    <div class="neon-title-box">
+      <div style="font-size: 40px; margin-bottom: 5px;">👑 ⚜️ 🎀 🐾 🌌</div>
+      <div class="main-title">LUISANNA: REINA DEL UNIVERSO</div>
+      <p style="color: #fbcfe8; font-size: 13px; margin-top: 8px;">El altar estelar más lindo jamás creado en todo el cosmos.</p>
+    </div>
+
+    <!-- PERSONAJES INTERACTIVOS -->
+    <div class="card-luxury">
+      <div class="card-title">✨ Toca A Tus Amigos Favoritos ✨</div>
+      <div class="char-row">
+        <span class="char-btn" onclick="speakChar('🎀 Hello Kitty dice: ¡Luisanna eres la chica más hermosa del planeta!')">🎀</span>
+        <span class="char-btn" onclick="speakChar('⚜️ El Lirio Mágico dice: Tu belleza supera a la de cualquier flor existente.')">⚜️</span>
+        <span class="char-btn" onclick="speakChar('🐾 Snoopy dice: ¡Te mando un abrazo gigante acurrucado en las estrellas!')">🐾</span>
+      </div>
+      <div id="char-msg" style="font-size: 14px; color: #e879f9; font-style: italic; min-height: 25px;">Toca un icono arriba para escuchar su mensaje...</div>
+    </div>
+
+    <!-- CONTADOR DE AMOR EN TIEMPO REAL -->
+    <div class="card-luxury">
+      <div class="card-title">⏳ Tiempo Amándote Sin Parar</div>
+      <div class="timer-display" id="love-counter">Cargando segundos estelares...</div>
+      <p style="font-size: 12px; color: #cbd5e1;">Y este contador seguirá creciendo hasta el fin de los tiempos. ♾️</p>
+    </div>
+
+    <!-- RULETA DE DESEOS ROMÁNTICOS -->
+    <div class="card-luxury">
+      <div class="card-title">🎰 Ruleta Mágica De Deseos</div>
+      <div id="wheel-result" style="font-size: 16px; color: #ffffff; min-height: 45px; margin: 15px 0; font-weight: bold;">
+        Presiona el botón para girar la ruleta del amor...
+      </div>
+      <button class="btn-super" onclick="spinWheel()">🎲 Girar Ruleta Romántica</button>
+    </div>
+
+    <!-- CARTA MAGNA COMPLETA -->
+    <div class="card-luxury" style="text-align: left;">
+      <div class="card-title" style="text-align: center;">📜 La Carta Más Larga Del Universo ⚜️</div>
+      <p style="color: #fbcfe8; font-size: 14px; line-height: 1.9; white-space: pre-line;">
+Mi hermosa Luisanna,
+
+Te amo con una fuerza que trasciende cualquier galaxia, estrella o planeta. Eres el regalo más grande que la vida me pudo dar. 
+
+Me fascina la dulzura de tu ser, tu mirada tierna, tu risa contagiosa y la calma infinita que siento cada vez que estoy cerca de ti. Para mí, no hay en este mundo nadie que se comparé a ti: eres delicada como los lirios blancos, tierna como Hello Kitty y adorable como Snoopy.
+
+Prometo amarte sin descansos, respetarte, apoyarte en cada uno de tus sueños y recordarte todos los días lo absurdamente especial que eres. Eres mi presente, mi futuro y mi eternidad.
+
+Con todo el amor de mi alma,
+Tuyo por siempre 💖
+      </p>
+    </div>
+
+    <!-- COFRE DE MISTERIOS (CARTAS SECRETAS) -->
+    <div class="card-luxury">
+      <div class="card-title">💌 Cofre De Cartas Estelares Secretas</div>
+      <div class="grid-2" id="secret-grid"></div>
+    </div>
+
+    <!-- REPRODUCTOR Y PIANO GALÁCTICO -->
+    <div class="card-luxury">
+      <div class="card-title">🎶 Melodía Sinfónica Cósmica</div>
+      <button class="btn-super" onclick="playMelody()">▶️ Tocar Canción Dulce Sintetizada ✨</button>
+    </div>
+
+    <!-- BOTÓN DE SUPERNOVA DEFINITIVA -->
+    <button class="btn-super" style="padding: 22px; font-size: 18px;" onclick="megaSupernova()">
+      🌌 ¡LLUVIA GIGANTE DE LIRIOS, HELLO KITTY Y SNOOPY! 🌸
+    </button>
+
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h3 id="modal-title" style="color: #ff66b2; font-size: 22px; margin-bottom: 15px;"></h3>
+      <p id="modal-body" style="color: #fbcfe8; font-size: 15px; line-height: 1.8; margin-bottom: 25px;"></p>
+      <button class="btn-super" onclick="closeModal()">Cerrar con un beso 💋</button>
+    </div>
+  </div>
+
+  <script>
+    // TRAZO MÁGICO DEL CURSOR
+    document.addEventListener('mousemove', function(e) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.textContent = ['✨', '🌸', '💖', '⭐'][Math.floor(Math.random() * 4)];
+      sparkle.style.left = e.clientX + 'px';
+      sparkle.style.top = e.clientY + 'px';
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1000);
+    });
+
+    // PERSONAJES HABLANDO
+    function speakChar(msg) {
+      document.getElementById('char-msg').textContent = msg;
+      megaSupernova();
+    }
+
+    // CONTADOR TIEMPO REAL
+    let seconds = 9999999;
+    setInterval(() => {
+      seconds++;
+      const hrs = Math.floor(seconds / 3600);
+      const mins = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+      document.getElementById('love-counter').textContent = `${hrs} Horas : ${mins} Mins : ${secs} Segs`;
+    }, 1000);
+
+    // RULETA DE DESEOS
+    const wishes = [
+      "🎁 ¡Ganaste un abrazo apretadito de 10 minutos sin soltarte!",
+      "🍦 ¡Ganaste una cita especial por tus helados y postres favoritos!",
+      "👑 ¡Ganaste el título oficial de la reina absoluta del universo!",
+      "💌 ¡Ganaste una carta escrita a mano llena de amor eterno!"
+    ];
+
+    function spinWheel() {
+      const res = wishes[Math.floor(Math.random() * wishes.length)];
+      document.getElementById('wheel-result').textContent = res;
+      megaSupernova();
+    }
+
+    // CARTAS SECRETAS
+    const cards = [
+      { t: "🎀 Abrazos de Hello Kitty", b: "Eres el ser más dulce de todo el universo. Te amo demasiado." },
+      { t: "⚜️ Lirios En Flor", b: "Tu presencia perfuma mi vida con la felicidad más pura." },
+      { t: "🐾 Consejo De Snoopy", b: "Acuéstate a ver las estrellas sabiendo que alguien te ama con locura." },
+      { t: "💖 Amor Sin Límites", b: "Mi amor por ti no cabe en este mundo ni en ningún otro." }
+    ];
+
+    const grid = document.getElementById('secret-grid');
+    cards.forEach(c => {
+      const b = document.createElement('div');
+      b.className = 'mini-box';
+      b.innerHTML = `<div style="font-size:22px;">✉️</div><div style="font-size:12px; color:#ff66b2; font-weight:bold; margin-top:5px;">${c.t}</div>`;
+      b.onclick = () => showModal(c.t, c.b);
+      grid.appendChild(b);
+    });
+
+    function showModal(t, b) {
+      document.getElementById('modal-title').textContent = t;
+      document.getElementById('modal-body').textContent = b;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    // AUDIO SINTETIZADO
+    function playMelody() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [330, 392, 493, 587, 659];
+      notes.forEach((n, i) => {
+        setTimeout(() => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.frequency.value = n;
+          g.gain.setValueAtTime(0.08, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 1);
+        }, i * 300);
+      });
+      megaSupernova();
+    }
+
+    // SUPERNOVA
+    const icons = ['🌸', '⚜️', '🎀', '🐾', '💖', '✨', '⭐', '🌷'];
+    function megaSupernova() {
+      for(let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const p = document.createElement('div');
+          p.className = 'sparkle';
+          p.style.fontSize = (Math.random() * 20 + 20) + 'px';
+          p.textContent = icons[Math.floor(Math.random() * icons.length)];
+          p.style.left = Math.random() * 100 + 'vw';
+          p.style.top = '-50px';
+          p.style.animation = 'fadeOut 4s forwards';
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 4000);
+        }, i * 30);
+      }
+    }
+  </script>
+</body>
+</html>
